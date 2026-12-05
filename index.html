@@ -1,294 +1,988 @@
-<!DOCTYPE html>
-<html lang="ku" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>سینەما یا ئازاد</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
-<style>
-:root{--bg:#15122b;--surface:#201b3f;--line:#352e63;--text:#f3effc;--muted:#a9a2cc;--accent:#ffb43b;--accent-ink:#2a1a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f3ff;--surface:#fff;--line:#d9d2f2;--text:#1d1840;--muted:#5d5788;--accent:#b45f00;--accent-ink:#fff}}
-:root[data-theme="light"]{--bg:#f6f3ff;--surface:#fff;--line:#d9d2f2;--text:#1d1840;--muted:#5d5788;--accent:#b45f00;--accent-ink:#fff}
-:root[data-theme="dark"]{--bg:#15122b;--surface:#201b3f;--line:#352e63;--text:#f3effc;--muted:#a9a2cc;--accent:#ffb43b;--accent-ink:#2a1a00}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Arabic",Tahoma,"Segoe UI",sans-serif;line-height:1.8}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-a{color:inherit}
-header{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:14px 5vw;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
-.logo{font-weight:700;font-size:1.25rem;margin-inline-end:auto}.logo span{color:var(--accent)}
-#q{flex:1 1 220px;max-width:340px;background:var(--surface);border:1px solid var(--line);color:var(--text);padding:9px 14px;border-radius:999px;font:inherit}
-#q:focus,button:focus-visible,a:focus-visible,select:focus-visible,.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.hero{margin:20px 5vw 8px;border-radius:20px;padding:clamp(24px,5vw,56px);min-height:320px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:linear-gradient(200deg,var(--h1),var(--h2))}
-.hero::after{content:attr(data-en);position:absolute;inset-inline-start:-2%;top:6%;font:700 clamp(3rem,14vw,10rem)/1 sans-serif;opacity:.12;direction:ltr;white-space:nowrap;color:#fff;pointer-events:none}
-.hero>*{position:relative;z-index:1;color:#fff}
-.hero h1{margin:0 0 6px;font-size:clamp(2rem,6vw,3.4rem);line-height:1.3}
-.hero p{max-width:56ch;margin:0 0 18px;opacity:.92}
-.meta{font-size:.9rem;opacity:.85;margin-bottom:8px}
-.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;padding:9px 24px;border-radius:999px;font:600 1rem "Noto Sans Arabic",sans-serif;cursor:pointer;text-decoration:none}
-.btn.ghost{background:rgba(255,255,255,.18);color:#fff;margin-inline-start:8px}
-.btn.alt{background:var(--line);color:var(--text)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;padding:14px 5vw 0}
-.chip{background:var(--surface);color:var(--text);border:1px solid var(--line);padding:5px 16px;border-radius:999px;font:inherit;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-section{padding:18px 5vw 0}
-h2{font-size:1.2rem;margin:10px 0 12px}
-.row{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.card{flex:0 0 150px;cursor:pointer;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:start}
-.grid .card{flex:auto}
-.poster{aspect-ratio:2/3;border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(190deg,var(--h1),var(--h2));color:#fff;font-weight:700;line-height:1.4;border:1px solid var(--line);transition:transform .15s}
-.card:hover .poster{transform:translateY(-4px)}
-.poster{position:relative;overflow:hidden}.poster svg{position:absolute;inset:0;width:100%;height:100%}.poster::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.7))}.poster .tx{position:relative;z-index:1;text-shadow:0 1px 6px rgba(0,0,0,.7)}.poster small{display:block}.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero>.hart{position:absolute;inset:0;width:100%;height:100%;opacity:.4;z-index:0}.poster small{font-weight:300;opacity:.85;direction:ltr;text-align:start;font-size:.75rem;font-family:sans-serif}
-.card .t{margin-top:6px;font-size:.92rem}.card .y{color:var(--muted);font-size:.8rem}
-.empty{color:var(--muted);padding:30px 0}
-.note{margin:28px 5vw;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted);font-size:.92rem}
-.note b{color:var(--text)}
-footer{padding:10px 5vw 40px;color:var(--muted);font-size:.85rem}
-.ov{position:fixed;inset:0;background:rgba(8,6,20,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
-.ov.open{display:flex}
-.dlg{background:var(--surface);border:1px solid var(--line);border-radius:18px;max-width:640px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:200px 1fr}
-.dlg .poster{border-radius:0 18px 18px 0;height:100%;aspect-ratio:auto;min-height:300px;border:0}
-.dlg .body{padding:22px}.dlg h3{margin:0 0 4px;font-size:1.5rem}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.tags span{border:1px solid var(--line);border-radius:999px;padding:0 12px;font-size:.82rem;color:var(--muted)}
-.pl{background:var(--surface);border:1px solid var(--line);border-radius:18px;max-width:900px;width:100%;max-height:94vh;overflow:auto;padding:16px}
-.pl h3{margin:0 0 10px}
-video{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;display:block}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px;font-size:.9rem}
-.tools label{display:block;color:var(--muted);margin-bottom:2px}
-.tools input,.tools select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:inherit}
-.tools input[type=file]{padding:5px}
-#msg{margin:10px 0 0;color:var(--muted);font-size:.9rem}
-@media (max-width:560px){.dlg{grid-template-columns:1fr}.dlg .poster{border-radius:18px 18px 0 0;min-height:200px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-</head>
-<body>
-<header>
-  <div class="logo">سینەما <span>یا ئازاد</span></div>
-  <input id="q" type="search" placeholder="ل فیلمەکێ بگەڕە…" aria-label="گەڕان">
-</header>
-<div id="hero"></div>
-<div class="chips" id="chips"></div>
-<main id="main"></main>
+--[[=========================================================
+  🎱 Crazy 8 Ball — Aim Line + Bounce Prediction  (V1)
+  - يرسم عليك أنت فقط (Overlay محلي، لا يُرسل شيئاً للسيرفر)
+  - خط التصويب من الكرة البيضاء + ارتداده عن الجدران (حتى 6 ارتدادات)
+  - عند ملامسة كرة: كرة شبحية (Ghost) + اتجاه الكرة المصدومة + انحراف البيضاء
+  - إيقاف الخط عند الوصول لفتحة (تقدير)
+  - زر 🎱 صغير (اسحبه لتحريكه) يفتح قائمة صغيرة؛ ما يغطي الشاشة
+  - زر DIAG: يسجّل 25 ثانية (العصا + اتجاه التصويب + مسار الكرة الحقيقي +
+    بيانات الريموتس) وينسخ التقرير للحافظة ليتم ضبط الدقة بعدها
+  الفرضيات (من فحصك): نصف طول الطاولة = Cloth/2 - Cushion(0.29) ،
+  نصف قطر الكرة 0.18 ، المحاور من CFrame القماش (Cloth)
+=========================================================]]
 
-<div class="note"><b>هەر تشتەکێ ل ڤێرێ یێ یاسایی و بێ پارەیە.</b> فیلمێن کلاسیکێن بێدەنگ ماف و مۆڵەتێن وان بدوماهیک هاتینە و بوینە موڵکێ گشتی، و کارێن Blender و زنجیرا Pioneer One ژ لایێ چێکەرێن خۆ ڤە ب مۆڵەتا Creative Commons هاتینە بەلافکرن. هەندەک فیلم (وەک شارێد، کچا ڕۆژنامەگەریێ و شەڤا مریێن زیندی) تەنێ ل ئەمریکا موڵکێ گشتین. بارێ موڵکێ گشتی ژ وەلاتەکی بۆ یێ دی دگوهورێت، ڤێجا بەری بەلافکرنا دووبارە پشتراست بە.</div>
-<footer>فیلمێن Blender کورتن (2 هەتا 15 خولەک) چونکی ئەو فیلمێن کورتێن ئازادن. فیلمێن درێژ ژ Internet Archive دهێنە بارکرن.</footer>
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UIS = game:GetService("UserInputService")
+local RS = game:GetService("ReplicatedStorage")
 
-<div class="ov" id="modal" role="dialog" aria-modal="true"><div class="dlg" id="dlg"></div></div>
-<div class="ov" id="pm" role="dialog" aria-modal="true"><div class="pl">
-  <h3 id="ptitle"></h3>
-  <video id="v" controls playsinline></video>
-  <p id="msg"></p>
-  <div class="tools">
-    <div><label for="url">لینکێ ڤیدیۆیێ (MP4 یان HLS)</label><input id="url" dir="ltr" placeholder="https://…/movie.mp4 یان .m3u8"><button class="btn alt" id="goUrl" style="margin-top:6px">لێدان</button></div>
-    <div><label for="vf">یان فایلەکێ ژ ئامیرێ خۆ هلبژێرە</label><input id="vf" type="file" accept="video/*"></div>
-    <div><label for="sl">ژێرنڤیس (العربية / English / Kurdî)</label><select id="sl"><option value="">بێ ژێرنڤیس</option></select><small id="sh" dir="ltr" style="color:var(--muted);display:block;margin-top:4px"></small></div>
-    <div><label for="sf">فایلەکێ ژێرنڤیسێ ژ ئامیرێ خۆ (VTT / SRT)</label><input id="sf" type="file" accept=".vtt,.srt"></div>
-    <div><label for="ql">کوالیتی</label><select id="ql"><option value="-1">خۆکار</option></select></div>
-  </div>
-  <p style="margin:14px 0 0"><a class="btn alt" id="arch" target="_blank" rel="noopener">لاپەڕا سەرچاوێ</a> <button class="btn alt" id="pc">دابخە</button></p>
-</div></div>
+local LP = Players.LocalPlayer
+local Camera = workspace.CurrentCamera
 
-<script>
-var F=[
-{id:1,t:"نۆسفەراتۆ",en:"Nosferatu",y:1922,type:"فیلم",g:["ترسناک","کلاسیک"],row:"ترس و خەیالێ زانستی",by:"ف. و. مورناو",d:"فیلمەکێ ئەلمانی یێ بێدەنگ ل سەر کونتێ ئۆرلۆک یێ خوین مژ، کو دکەڤیتە دویڤ زەلامەکی و ژنا وی. ئەڤ فیلمە تا نها کارتێکرنێ ل سەر فیلمێن ترسێ دکەت.",c:["#3a1c4a","#0e0a1f"],q:"Nosferatu 1922"},
-{id:2,t:"مێترۆپۆلیس",en:"Metropolis",y:1927,type:"فیلم",g:["خەیالێ زانستی","کلاسیک"],row:"ترس و خەیالێ زانستی",by:"فریتز لانگ",d:"باژارەکێ یێ ئاینده، دەولەمەند ل سەر عەردی دژین و کرێکار ل ژێر عەردی. گەنجەکێ هەول ددەت ئەڤ ئاستەنگیێ ژ ناڤبەرێ ببەت.",c:["#14506b","#0b1530"],q:"Metropolis 1927"},
-{id:3,t:"گەشتەک بۆ هەیڤێ",en:"A Trip to the Moon",y:1902,type:"فیلم",g:["خەیالێ زانستی","کلاسیک"],row:"ترس و خەیالێ زانستی",by:"جۆرج مێلییەس",d:"زانایێن ئەستێرەناسیێ ب کاپسولەکێ دچنە هەیڤێ و ب خەلکێ وێرێ ڤە دکەڤنە شەڕ. فیلمەکێ کورت و سەرسوڕهێنەر.",c:["#2b3a8c","#0f1236"],q:"A Trip to the Moon 1902 Melies"},
-{id:4,t:"کابینەتا دکتۆر کالیگاری",en:"The Cabinet of Dr. Caligari",y:1920,type:"فیلم",g:["ترسناک","کلاسیک"],row:"ترس و خەیالێ زانستی",by:"ڕۆبەرت ڤینە",d:"کەسەکێ خەونکەر زەلامەکێ نڤستی د بازارێ دا نیشان ددەت و کوشتنێن نهێنی دەست پێدکەن. دیکۆرێن وێ یێن شێواندی ناسنامەیا فیلمێ بوینە.",c:["#5a3a14","#161008"],q:"Cabinet of Dr. Caligari 1920"},
-{id:5,t:"شەڤا مریێن زیندی",en:"Night of the Living Dead",y:1968,type:"فیلم",g:["ترسناک"],row:"ترس و خەیالێ زانستی",by:"جۆرج ڕۆمێرۆ",d:"چەند نەناس خۆ د مالەکا گوندی دا دگرن د دەمێ هێرشا مریان دا. ئەڤ فیلمە شێوێ فیلمێن زۆمبی یێن نوی دیار کر.",c:["#3d3d3d","#0a0a0a"],q:"Night of the Living Dead 1968"},
-{id:6,t:"جەنەڕاڵ",en:"The General",y:1926,type:"فیلم",g:["کۆمیدی","کلاسیک"],row:"کۆمیدیا و کلاسیکێن بێدەنگ",by:"باستەر کیتۆن",d:"شوفێرێ ترێنێ د شەڕێ ناڤخۆیی یێ ئەمریکا دا دکەڤیتە دویڤ ترێنا خۆ یا دزی. کۆمیدیایەکا پڕ جوڵە.",c:["#7a4a1a","#241407"],q:"The General 1926 Buster Keaton"},
-{id:7,t:"کوڕۆک",en:"The Kid",y:1921,type:"فیلم",g:["کۆمیدی","کلاسیک"],row:"کۆمیدیا و کلاسیکێن بێدەنگ",by:"چارلی چاپلن",d:"زەلامەکێ بێ مال زارۆکەکێ فەرامۆشکری وەردگریت و ل کۆلانان مەزن دکەت. تێکەلاڤەکا پێکەنینێ و دلتەنگیێ.",c:["#6b2f3a","#1c0c12"],q:"The Kid 1921 Chaplin"},
-{id:8,t:"ئاسمانا ئەمنی",en:"Safety Last!",y:1923,type:"فیلم",g:["کۆمیدی","کلاسیک"],row:"کۆمیدیا و کلاسیکێن بێدەنگ",by:"فرێد نیومەیەر و سام تەیلەر",d:"گەنجەکێ ژ باژارۆکەکێ بچووک دچیتە باژارێ مەزن، و بۆ سەرکەفتنێ ل سەر ئاڤاهیەکێ بلند هەلدکشیت. هارۆڵد لۆید تێدا یێ ئەکتەرە.",c:["#4a6b2f","#121c0b"],q:"Safety Last 1923 Harold Lloyd"},
-{id:9,t:"کەشتیا پۆتێمکین",en:"Battleship Potemkin",y:1925,type:"فیلم",g:["دراما","کلاسیک"],row:"کۆمیدیا و کلاسیکێن بێدەنگ",by:"سێرگەی ئایزەنشتاین",d:"ملەوانێن کەشتیەکا جەنگی یا ڕووسی ل دژی ئەفسەرێن خۆ ڕادپەڕن. یەک ژ فیلمێن بەرچاڤ د مێژوویا سینەمایێ دا.",c:["#3c4a5a","#0d1219"],q:"Battleship Potemkin 1925"},
-{id:10,t:"ستیمبۆت ویلی",en:"Steamboat Willie",y:1928,type:"فیلم",g:["کارتۆن","کۆمیدی","کلاسیک"],row:"کۆمیدیا و کلاسیکێن بێدەنگ",by:"والت دیزنی و ئوب ئایوەرکس",d:"میکی ماوس ل سەر کەشتیەکا ڕووباری د فیلمەکێ کورت یێ شاد دا. دەستپێکا ساڵا 2024 ل ئەمریکا بوویە موڵکێ گشتی.",c:["#1f5c5c","#0a1f1f"],q:"Steamboat Willie 1928"},
-{id:11,t:"ئەرنەبا مەزن",en:"Big Buck Bunny",y:2008,type:"فیلم",g:["کارتۆن","کۆمیدی"],row:"کارتۆنێن ئازاد",by:"بنیاتا Blender",d:"ئەرنەبەکێ مەزن و دلنەرم بریار ددەت تۆلێ ژ سێ جۆندێن ئازاردەر بکەت. ب مۆڵەتا Creative Commons و ب بەرنامەیێ Blender یێ بێ پارە هاتیە چێکرن.",c:["#2e7d32","#0d2a10"],q:"Big Buck Bunny"},
-{id:12,t:"سینتەل",en:"Sintel",y:2010,type:"فیلم",g:["کارتۆن"],row:"کارتۆنێن ئازاد",by:"بنیاتا Blender",d:"کچەکێ ل دویڤ ئەژدیهایەکێ بچووک دگەڕیت یێ کو هەڤال لێ بوویە و ژ دەست دایە. ب مۆڵەتا Creative Commons هاتیە بەلافکرن.",c:["#8c3a2b","#2a0f0b"],q:"Sintel Blender"},
-{id:13,t:"فرمێسکێن پۆلایێ",en:"Tears of Steel",y:2012,type:"فیلم",g:["خەیالێ زانستی","کارتۆن"],row:"کارتۆنێن ئازاد",by:"بنیاتا Blender",d:"گروپەکێ زانا و شەڕڤان ل ئامستەردامێ هەول ددەن جیهانێ ژ ڕۆبۆتان ڕزگار بکەن. ب مۆڵەتا Creative Commons.",c:["#1f4f7a","#08121f"],q:"Tears of Steel Blender"},
-{id:14,t:"خەونا فیلان",en:"Elephants Dream",y:2006,type:"فیلم",g:["کارتۆن","خەیالێ زانستی"],row:"کارتۆنێن ئازاد",by:"بنیاتا Blender",d:"دوو کەسێن جودا دچنە د ناڤ ماشینەکا مەزن و نەناس دا. یەکەمین فیلمێ ئاشکەرا یێ Blender.",c:["#6b4a8c","#1a0f24"],q:"Elephants Dream Blender"},
-{id:15,t:"سیتا یا ب بلوز دچریت",en:"Sita Sings the Blues",y:2008,type:"فیلم",g:["کارتۆن","دراما"],row:"کارتۆنێن ئازاد",by:"نینا پەیلی",d:"چیرۆکا ڕامایانا ژ ڕوانگەهێ سیتایێ ڤە، ب ئەنیمەیشنەکا تایبەت و ئاوازێن کۆنێن ئەمریکی. ب مۆڵەتا ئازاد ژ لایێ چێکەری ڤە هاتیە بەلافکرن.",c:["#a8422b","#2b0f12"],q:"Sita Sings the Blues"},
-{id:16,t:"پایۆنیر وەن",en:"Pioneer One",y:2010,type:"زنجیرە",g:["زنجیرە","خەیالێ زانستی","دراما"],row:"زنجیرە",by:"جۆش بێرنهارد و بێرنی سو",d:"زنجیرەیەکا خەیالێ زانستی یا سەربەخۆ، ب یارمەتیا بەخشینێن بینەران هاتیە چێکرن و ب مۆڵەتا Creative Commons هاتیە بەلافکرن.",c:["#2b5a6b","#0b1a22"],q:"Pioneer One"},
-{id:17,t:"کامیناندێس 2: گران دیلاما",en:"Caminandes 2: Gran Dillama",y:2013,type:"فیلم",g:["کارتۆن","کۆمیدی"],row:"",by:"پابلو ڤازکێز",d:"لامایەکا بچووک ب ناڤێ کۆرۆ دبینیت کو گیا ل لایێ دی یێ دیواری ب ڕەنگترە، و هەول ددەت بگەهیتە وێ.",c:["#2f6f8f","#0b1d2a"],q:"Caminandes Gran Dillama",pt:"x3QKwgFXGZQ7yvCTD2wHJA"},
-{id:18,t:"کۆسموس لاوندرۆمات",en:"Cosmos Laundromat",y:2015,type:"فیلم",g:["کارتۆن","دراما"],row:"",by:"ماتیو ئۆڤرەی",d:"پەزەکێ دلتەنگ ل دورگەکا بەتال فرۆشیارەکێ سەیر دبینیت، یێ کو دیاریەکا ژیانێ پێشکێشی دکەت.",c:["#c4572f","#2b0d12"],q:"Cosmos Laundromat",pt:"wfW3bDTkUhQKRnEfT9Wpeq"},
-{id:19,t:"نیڤا پەرداخێ",en:"Glass Half",y:2015,type:"فیلم",g:["کارتۆن","کۆمیدی"],row:"",by:"بێئۆرن لێئۆنارد",d:"دوو ڕەخنەگرێن هونەری یێن ئەماتۆر ل گالەرییەکێ ب گەرمی گەنگەشێ دکەن، هەتا تابلۆیەکێ دبینن کو هەردوو ل سەر ڕێک دکەڤن.",c:["#6b4f8f","#1a1230"],q:"Glass Half Blender",pt:"dnayqfMS4PAE9pSZ3kyVUb"},
-{id:20,t:"قارەمان",en:"Hero",y:2018,type:"فیلم",g:["کارتۆن"],row:"",by:"بنیاتا Blender",d:"فیلمەکێ کورت یێ ب تەکنیکا 2D د ناڤ بەرنامەیێ سێ ڕەهەندی دا، بۆ نیشاندانا توانایێن Grease Pencil یێ Blender.",c:["#8f2f4f","#240a14"],q:"Hero Blender Grease Pencil",pt:"8KerEHuf8qyGtCVoAoEdzQ"},
-{id:21,t:"بەهار",en:"Spring",y:2019,type:"فیلم",g:["کارتۆن","دراما"],row:"",by:"ئەندی گۆراڵچیک",d:"کچەکا شوان و سەگێ وێ ل ڕۆحێن کەڤن ڕادوەستن دا کو ڕێزا ژیانێ بەردەوام بیت. فیلمەکێ بێ گفتوگۆ.",c:["#3a8f5a","#0c2418"],q:"Spring Blender Open Movie",pt:"8B5QmoLSS3mWJ4fmZZu3Ye"},
-{id:22,t:"ڕاکرنا قاوێ",en:"Coffee Run",y:2020,type:"فیلم",g:["کارتۆن","دراما"],row:"",by:"هیالتی هیالمارسۆن",d:"کچەکا ب هێزا کافیینێ ل ناڤ بیرەوەریێن تاڵ و شیرین یێن پەیوەندیەکا خۆ یا بەری دهێ دڕەڤیت.",c:["#c47a2f","#2a1507"],q:"Coffee Run Blender",pt:"xymLD6rkpHNug3fzzMyhmZ"},
-{id:23,t:"ترسا سپرایتان",en:"Sprite Fright",y:2021,type:"فیلم",g:["کارتۆن","ترسناک","کۆمیدی"],row:"",by:"هیالتی هیالمارسۆن و ماتیو لوهن",d:"گروپەکێ لاوێن ژاوەژاوکەر دچنە د دارستانەکا دوور دا و بۆکێن ئارام دبینن، یێن کو ب ڕاستی هێزەکا نەخواستی دردکەون.",c:["#5a2f8f","#150a24"],q:"Sprite Fright Blender",pt:"mziZQzmf95pGMSqk7BPZvi"},
-{id:24,t:"شەحن",en:"Charge",y:2022,type:"فیلم",g:["کارتۆن","خەیالێ زانستی"],row:"",by:"بنیاتا Blender",d:"ل جیهانەکا کێمئاوایا وزێ، پیرەمێرەکێ هەژار دچیتە د کارگەها باتەریان دا و ب ڕۆبۆتەکێ پاراستنێ ڤە دکەڤیتە ڕووبەڕووبوونەکا مەترسیدار.",c:["#8f6a1f","#1d1405"],q:"Charge Blender",pt:"1AKMruUNPJQQQ4bvtHYVZQ"},
-{id:25,t:"فڕینا ب دەست",en:"Wing It!",y:2023,type:"فیلم",g:["کارتۆن","کۆمیدی","خەیالێ زانستی"],row:"",by:"بنیاتا Blender",d:"ئەندازیارەکێ ڕەق ژ سەردانا فڕۆکەڤانەکێ دلگەرم نەخۆشە، و هەردوو د شاتلێکا ژ کۆنترۆل دەرکەفتی دا بەرز دبن.",c:["#2f8f8a","#08201f"],q:"Wing It Blender",pt:"pkDDcE7HiLU3UTGmRV1nJG"},
-{id:26,t:"سینگۆلاریتی",en:"Singularity",y:2026,type:"فیلم",g:["کارتۆن","خەیالێ زانستی"],row:"",by:"بنیاتا Blender",d:"ڕوودانەکا ئاسمانی یا ترسناک مالا بەفرین یا گیانەوەرەکێ بچووک دقووت، و ئەو ل ناڤ بوونەوەرێن ڕووناک دا پەنا دبەت.",c:["#2f3f8f","#080b24"],q:"Singularity Blender",pt:"4pSeQCu9XXz9wWMh5gTNMf"},
-{id:27,t:"فانتۆمێ ئۆپێرایێ",en:"The Phantom of the Opera",y:1925,type:"فیلم",g:["ترسناک","دراما","کلاسیک"],row:"",by:"ڕووپێرت جولیان",d:"مرۆڤەکێ ڕووماڵکری ل ژێر ئۆپێرایا پاریسێ دژیت و عاشقی گۆرانیبێژەکا نوی دبیت، و دکەڤیتە دویڤ وێ.",c:["#5a1f2f","#12060a"],ia:"The Phantom of the Opera",w:"The Phantom of the Opera (1925 film)"},
-{id:28,t:"هەڵمەتا زێڕی",en:"The Gold Rush",y:1925,type:"فیلم",g:["کۆمیدی","کلاسیک"],row:"",by:"چارلی چاپلن",d:"گەڕۆکەکێ هەژار دچیتە ناڤچەیا زێڕی ل ئالاسکا و دکەڤیتە ئاستەنگ و ماجەرایێن پێکەنیناوی دا.",c:["#7a6a2f","#1c1807"],ia:"The Gold Rush",w:"The Gold Rush"},
-{id:29,t:"نانووک یێ باکوور",en:"Nanook of the North",y:1922,type:"فیلم",g:["دۆکیومێنتاری","کلاسیک"],row:"",by:"ڕۆبێرت فلاهێرتی",d:"دۆکیومێنتارییەکا بێدەنگ ل سەر ژیانا خێزانەکا ئینووتی ل ناڤچەیێن ساردێن ئارکتیکێ.",c:["#4f7a8f","#0b1a22"],ia:"Nanook of the North",w:"Nanook of the North"},
-{id:30,t:"شارێد",en:"Charade",y:1963,type:"فیلم",g:["دراما","کۆمیدی"],row:"",by:"ستانلی دۆنەن",d:"ژنەکا ل پاریسێ پشتی کوشتنا مێرێ خۆ دکەڤیتە د ئاستەنگەکا مەترسیدار دا، دەمێ چەند کەس دکەڤنە دویڤ پارەیەکێ ونکری.",c:["#2f4f8f","#0a1224"],ia:"Charade",w:"Charade (1963 film)"},
-{id:31,t:"کچا ڕۆژنامەگەریێ",en:"His Girl Friday",y:1940,type:"فیلم",g:["کۆمیدی"],row:"",by:"هاوارد هۆکس",d:"ڕۆژنامەنڤیسەکا ژن دخازیت شوو بکەت، بەلێ هەڤژینێ وێ یێ بەری هەمی هەولان ددەت دا ئەو بۆ ڕاپۆرتەکا دوماهیێ ڤەگەڕیت.",c:["#6b6b6b","#161616"],ia:"His Girl Friday",w:"His Girl Friday"},
-{id:32,t:"پلانا 9 ژ ئاسمانی",en:"Plan 9 from Outer Space",y:1959,type:"فیلم",g:["خەیالێ زانستی","ترسناک"],row:"",by:"ئێد وود",d:"بیانییان پلانەکا نوی بەرێ خۆ ددەتە زیندیکرنا مریان دا کو مرۆڤان ژ دروستکرنا چەکەکێ ترسناک بپارێزن.",c:["#3f6b3f","#0b1a0b"],ia:"Plan 9 from Outer Space",w:"Plan 9 from Outer Space"},
-{id:33,t:"کۆزمۆناۆت",en:"The Cosmonaut",y:2013,type:"فیلم",g:["خەیالێ زانستی","دراما"],row:"",by:"نیکۆلاس ئەلکالا",d:"فیلمەکێ دراما و خەیالێ زانستی یێ ئیسپانی، ب سەرچاوا ئازاد هاتیە چێکرن و ب مۆڵەتا Creative Commons هاتیە بەلافکرن.",c:["#6b3f8f","#140a24"],ia:"The Cosmonaut",w:"The Cosmonaut (film)"}
-];
-var ART={
-1:'<circle cx="72" cy="34" r="18" fill="#e9e2c8" opacity=".9"/><path d="M0 150v-30l12-16 8 10 10-26 10 26 8-10 12 16v30z" fill="#0a0612"/><path d="M42 150l4-56-9-12 11 6 3-18 3 18 11-6-9 12 4 56z" fill="#05030a"/>',
-2:'<g fill="#0a1a33" opacity=".92"><rect x="4" y="62" width="14" height="88"/><rect x="21" y="34" width="12" height="116"/><rect x="37" y="72" width="16" height="78"/><rect x="57" y="22" width="12" height="128"/><rect x="73" y="56" width="20" height="94"/></g><circle cx="50" cy="38" r="15" fill="none" stroke="#ffb43b" stroke-width="4" stroke-dasharray="5 3"/><circle cx="50" cy="38" r="5" fill="#ffb43b"/>',
-3:'<circle cx="50" cy="58" r="30" fill="#f3e9b8"/><circle cx="39" cy="50" r="3.5" fill="#8a7f4a"/><circle cx="61" cy="50" r="3.5" fill="#8a7f4a"/><path d="M32 70q18 14 36 0" stroke="#8a7f4a" fill="none" stroke-width="2.5"/><path d="M84 12l7 7-24 30-7-7z" fill="#d9534f"/>',
-4:'<path d="M0 150V84l18 10 6-46 14 38 10-54 14 58 12-30 26 26v64z" fill="#1a0f05"/><path d="M22 66l20 7M78 66l-20 7" stroke="#ffd27a" stroke-width="3.5"/><circle cx="50" cy="40" r="5" fill="#ffd27a"/>',
-5:'<circle cx="76" cy="30" r="12" fill="#ddd"/><path d="M16 150v-40l22-20 22 20v40z" fill="#0b0b0b"/><rect x="34" y="118" width="8" height="12" fill="#ffd27a"/><path d="M82 150v-56M82 120l-12-14M82 108l10-12" stroke="#000" stroke-width="3" fill="none"/>',
-6:'<g fill="#111"><rect x="14" y="84" width="52" height="26"/><rect x="54" y="66" width="22" height="28"/><rect x="20" y="68" width="8" height="16"/></g><circle cx="28" cy="116" r="9" fill="#111" stroke="#e8c38a" stroke-width="2"/><circle cx="54" cy="116" r="9" fill="#111" stroke="#e8c38a" stroke-width="2"/><path d="M0 126h100" stroke="#e8c38a" stroke-width="2"/><circle cx="24" cy="56" r="6" fill="#fff" opacity=".5"/><circle cx="32" cy="42" r="8" fill="#fff" opacity=".35"/>',
-7:'<path d="M30 70q20-32 40 0z" fill="#111"/><rect x="23" y="68" width="54" height="5" rx="2" fill="#111"/><path d="M72 84v46q0 8 8 8" stroke="#111" stroke-width="3.5" fill="none"/><path d="M38 96q12 8 24 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>',
-8:'<rect x="36" y="14" width="28" height="136" fill="#10180a"/><circle cx="50" cy="44" r="16" fill="#f1ecd2"/><path d="M50 44V33M50 44l8 5" stroke="#111" stroke-width="2.5"/><circle cx="50" cy="74" r="4" fill="#111"/><path d="M50 78v14M50 82l-8-14M50 82l8-14M50 92l-5 10M50 92l5 10" stroke="#111" stroke-width="2.5" fill="none"/>',
-9:'<path d="M10 100h80l-10 14H20z" fill="#0b0f14"/><g fill="#0b0f14"><rect x="38" y="80" width="16" height="20"/><rect x="46" y="60" width="3" height="22"/><rect x="62" y="86" width="5" height="14"/></g><path d="M49 60h14l-4 5 4 5H49z" fill="#d33"/><path d="M0 118q10-6 20 0t20 0 20 0 20 0 20 0v32H0z" fill="#16202b"/>',
-10:'<path d="M14 98h72l-8 16H22z" fill="#111"/><g fill="#111"><rect x="30" y="80" width="34" height="18"/><rect x="34" y="60" width="8" height="22"/><rect x="50" y="66" width="8" height="16"/></g><circle cx="38" cy="50" r="6" fill="#fff" opacity=".55"/><circle cx="46" cy="38" r="8" fill="#fff" opacity=".4"/><path d="M0 118q10-6 20 0t20 0 20 0 20 0 20 0v32H0z" fill="#0e3a3a"/>',
-11:'<ellipse cx="38" cy="40" rx="8" ry="26" fill="#e9d9c0"/><ellipse cx="62" cy="40" rx="8" ry="26" fill="#e9d9c0"/><circle cx="50" cy="84" r="28" fill="#e9d9c0"/><circle cx="41" cy="78" r="3" fill="#222"/><circle cx="59" cy="78" r="3" fill="#222"/><ellipse cx="50" cy="88" rx="4" ry="3" fill="#e08a8a"/><rect x="46" y="92" width="8" height="10" fill="#fff"/>',
-12:'<path d="M0 150l30-62 20 30 25-52 25 84z" fill="#fff" opacity=".85"/><path d="M60 40q14-16 30-6-9 4-9 14-7-7-13-3z" fill="#f4a261"/><circle cx="22" cy="34" r="3" fill="#fff" opacity=".8"/>',
-13:'<rect x="28" y="38" width="44" height="50" rx="7" fill="#0d1b2a" stroke="#6fb7ff" stroke-width="2.5"/><circle cx="50" cy="62" r="9" fill="#6fe0ff"/><rect x="42" y="90" width="16" height="12" fill="#0d1b2a"/><path d="M0 150v-26h12v-10h10v10h10v-18h12v18h14v-12h12v12h10v-8h20v34z" fill="#08121f"/>',
-14:'<circle cx="50" cy="60" r="32" fill="none" stroke="#e7c8ff" stroke-width="3"/><circle cx="50" cy="60" r="20" fill="none" stroke="#e7c8ff" stroke-width="3" stroke-dasharray="6 4"/><path d="M50 28v64M18 60h64" stroke="#e7c8ff" stroke-width="2"/><path d="M10 150q20-30 40-20t40-30" stroke="#e7c8ff" stroke-width="3" fill="none"/>',
-15:'<g fill="#ffd9a0" opacity=".92" transform="translate(50 62)"><ellipse cy="-20" rx="9" ry="20"/><ellipse cy="-20" rx="9" ry="20" transform="rotate(60)"/><ellipse cy="-20" rx="9" ry="20" transform="rotate(120)"/><ellipse cy="-20" rx="9" ry="20" transform="rotate(180)"/><ellipse cy="-20" rx="9" ry="20" transform="rotate(240)"/><ellipse cy="-20" rx="9" ry="20" transform="rotate(300)"/></g><circle cx="50" cy="62" r="8" fill="#a8422b"/>',
-16:'<circle cx="50" cy="76" r="16" fill="none" stroke="#9fe3ff" stroke-width="2"/><circle cx="50" cy="76" r="30" fill="none" stroke="#9fe3ff" stroke-width="2" opacity=".7"/><circle cx="50" cy="76" r="44" fill="none" stroke="#9fe3ff" stroke-width="2" opacity=".4"/><path d="M50 52l12 32H38z" fill="#d8e4ea"/><path d="M0 128q25-10 50 0t50-4v26H0z" fill="#0b1a22"/>'
-};
-function art(f,cls){var o=ART[f.id]?'<svg'+(cls?' class="'+cls+'"':'')+' viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+ART[f.id]+'</svg>':'';if(f.img&&!cls)o+='<img src="'+f.img+'" alt="" loading="lazy" onerror="this.remove()">';return o}
-var BASE="https://video.blender.org/object-storage/web_videos/",TH="https://video.blender.org/lazy-static/thumbnails/",NEW="ژ 2010 ڤە",LONG="فیلمێن درێژ";
-var MEDIA={
-11:["bf1f3fb5-b119-4f9f-9930-8e20e892b898",[[480,"bf1f3fb5-b119-4f9f-9930-8e20e892b898-480"],[720,"bf1f3fb5-b119-4f9f-9930-8e20e892b898-720"]]],
-12:["0eb052d0-fd51-43e6-aa33-ecdbf77a5d40",[[480,"0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-480"],[720,"0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-720"]]],
-13:["8533ea43-4271-4a57-9694-e9d0b35e1aa1",[[480,"8533ea43-4271-4a57-9694-e9d0b35e1aa1-480"],[720,"8533ea43-4271-4a57-9694-e9d0b35e1aa1-720"]]],
-14:["cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5",[[480,"cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5-480"],[720,"cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5-720"]]],
-17:["fb70d459-48d2-4db5-adba-813c84f9200a",[[480,"fb70d459-48d2-4db5-adba-813c84f9200a-480"],[720,"fb70d459-48d2-4db5-adba-813c84f9200a-720"],[1080,"fb70d459-48d2-4db5-adba-813c84f9200a-1080"]]],
-18:["f507dfdc-e73e-45a4-9778-d758cbe1ce96",[[480,"f507dfdc-e73e-45a4-9778-d758cbe1ce96-480"],[720,"f507dfdc-e73e-45a4-9778-d758cbe1ce96-720"]]],
-19:["64222c8a-c4c7-4b3b-9850-7fb2078edcf6",[[480,"64222c8a-c4c7-4b3b-9850-7fb2078edcf6-480"],[720,"64222c8a-c4c7-4b3b-9850-7fb2078edcf6-720"],[1080,"64222c8a-c4c7-4b3b-9850-7fb2078edcf6-1080"]]],
-20:["b2806123-13f5-43c7-a5da-6b263db351d3",[[536,"6c79205c-bd3a-42b5-a8a2-ce7a2a166154-536"]]],
-21:["3d95fb3d-c866-42c8-9db1-fe82f48ccb95",[[480,"3d95fb3d-c866-42c8-9db1-fe82f48ccb95-480"],[720,"3d95fb3d-c866-42c8-9db1-fe82f48ccb95-720"],[804,"3d95fb3d-c866-42c8-9db1-fe82f48ccb95-804"]]],
-22:["ff8fe61b-026f-4f07-b66b-2a790d6f6ab1",[[480,"ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-480"],[720,"ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-720"],[804,"ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-804"]]],
-23:["ff105d09-ca07-4128-b5f7-6e25351bb899",[[720,"a69d68a5-a0e0-4a80-9d66-49f093c97aaf-720"],[804,"a69d68a5-a0e0-4a80-9d66-49f093c97aaf-804"]]],
-24:["ffd458f8-adaf-4d95-8e09-8cbef33fd9b4",[[720,"70528f27-fd51-479f-8146-abb5a7a81fff-720"],[1080,"01d4421b-55f7-4349-bb6c-b8aa3053ffe4-1080"]]],
-25:["d817984e-6b27-46b9-9222-3952afd3e28c",[[480,"1be4c93c-1fd2-498d-adc7-50126823033e-480"],[1080,"9178581e-4d24-4a67-adf2-a30eadfaf32f-1080"]]],
-26:["54d3fc9c-96ba-4108-bb2f-ba27f5c71ae9",[[1080,"f91fd74e-a81f-48ec-b92b-c9504ac46e31-1080"]]]};
-var PT={11:"pAQiVCgv2CsLg79KKXUoMw",12:"2PcJe5aZqozRvH7MJ8BTmC",13:"hs1zJY8mdr3iH2JNmxpeGV",14:"rhMeBiBURa2KgsAfkC6kda"};
-var M={1:94,2:150,3:14,4:76,5:96,6:78,7:68,8:70,9:75,10:8,11:10,12:15,13:12,14:11,15:82,16:0,17:2,18:12,19:3,20:4,21:8,22:3,23:11,24:4,25:4,26:7,27:93,28:95,29:79,30:113,31:92,32:79,33:100};
-var IA={1:"Nosferatu",2:"Metropolis",3:"A Trip to the Moon",4:"The Cabinet of Dr. Caligari",5:"Night of the Living Dead",6:"The General",7:"The Kid",8:"Safety Last",9:"Battleship Potemkin",10:"Steamboat Willie",15:"Sita Sings the Blues",16:"Pioneer One"};
-var W={1:"Nosferatu",2:"Metropolis (1927 film)",3:"A Trip to the Moon",4:"The Cabinet of Dr. Caligari",5:"Night of the Living Dead",6:"The General (1926 film)",7:"The Kid (1921 film)",8:"Safety Last!",9:"Battleship Potemkin",10:"Steamboat Willie",11:"Big Buck Bunny",12:"Sintel",13:"Tears of Steel",14:"Elephants Dream",15:"Sita Sings the Blues",16:"Pioneer One",17:"Caminandes",18:"Cosmos Laundromat",21:"Spring (2019 film)",22:"Coffee Run",23:"Sprite Fright",24:"Charge (2022 film)",25:"Wing It!"};
-F.forEach(function(f){var m=MEDIA[f.id];if(m){f.img=TH+m[0]+".jpg";f.srcs=m[1].map(function(x){return [x[0]+"p",BASE+x[1]+".mp4"]})}if(PT[f.id])f.pt=PT[f.id];if(f.srcs&&f.y>=2010&&f.type==="فیلم")f.row=NEW;if(M[f.id]!=null)f.m=M[f.id];if(IA[f.id])f.ia=IA[f.id];if(W[f.id])f.w=W[f.id];if(f.m>=60&&f.type==="فیلم")f.row=LONG});
-var cats=["هەمی",LONG,NEW,"زنجیرە","کلاسیک","ترسناک","خەیالێ زانستی","کۆمیدی","کارتۆن"];
-var cur="هەمی",term="",cf=null,hls=null,subUrl=null,cs=null;
-var $=function(i){return document.getElementById(i)};
-function rt(f){return f.m?" – "+f.m+" خولەک":""}
-function iaPick(meta){var out=[];((meta&&meta.files)||[]).forEach(function(x){if(!/\.mp4$/i.test(x.name)||/thumb|sample|trailer/i.test(x.name))return;var sz=parseInt(x.size,10)||0;if(sz<5e6)return;out.push([(x.format||"MP4")+" – "+Math.round(sz/1048576)+"MB",sz,x.name])});out.sort(function(a,b){return a[1]-b[1]});return out}
-function resolveIA(f){
-  var q=f.ia;
-  function search(extra){return fetch("https://archive.org/advancedsearch.php?q="+encodeURIComponent('title:("'+q+'") AND mediatype:movies'+extra)+"&fl%5B%5D=identifier&sort%5B%5D=downloads+desc&rows=1&output=json").then(function(r){return r.json()}).then(function(d){return d.response&&d.response.docs[0]&&d.response.docs[0].identifier})}
-  return search(" AND year:"+f.y).then(function(id){return id||search("")}).then(function(id){
-    if(!id)return false;
-    return fetch("https://archive.org/metadata/"+id).then(function(r){return r.json()}).then(function(m){
-      var l=iaPick(m);if(!l.length)return false;
-      f.srcs=l.map(function(x){return [x[0],"https://archive.org/download/"+id+"/"+encodeURIComponent(x[2]).replace(/%2F/g,"/"),x[1]]});
-      $("arch").href="https://archive.org/details/"+id;return true});
-  }).catch(function(){return false});
+local env = (typeof(getgenv) == "function" and getgenv()) or _G
+if env.C8Line_Kill then
+	pcall(env.C8Line_Kill)
+	env.C8Line_Kill = nil
+end
+
+local BIND = "C8AimLine_V1"
+local Running = true
+local conns = {}
+local function track(c) conns[#conns + 1] = c return c end
+local atan2 = math.atan2 or function(y, x) return math.atan(y, x) end
+
+--=========================================================
+-- CONFIG
+--=========================================================
+local CFG = {
+	Enabled = true,
+	Bounces = 3,        -- عدد الارتدادات المرسومة (1..6)
+	Source = 1,         -- 1 = عصا اللعبة (CueStick) ، 2 = الكاميرا
+	Ghost = true,       -- كرة شبحية عند الملامسة
+	ObjPath = true,     -- مسار الكرة المصدومة + انحراف البيضاء
+	Pockets = true,     -- إيقاف الخط عند الفتحات (تقدير)
+	Cushion = 0.29,     -- سمك الحافة المطروح من نصف القماش
+	BallR = 0.18,       -- نصف قطر الكرة (من تباعد الرَّك)
+	MaxLen = 90,        -- أقصى طول للخط الرئيسي (studs)
+	Thick = 3,          -- سماكة الخط بالبكسل
 }
-var LANGS=[["ar","العربية"],["en","English"],["ku","Kurdî – بادینی"]];
-function addSubs(f){
-  var v=$("v");v.querySelectorAll("track").forEach(function(t){t.remove()});
-  var o='<option value="">بێ ژێرنڤیس</option>';LANGS.forEach(function(l){o+='<option value="'+l[0]+'" disabled>'+l[1]+' (نینە)</option>'});$("sl").innerHTML=o;
-  LANGS.forEach(function(l){var t=document.createElement("track");t.kind="subtitles";t.srclang=l[0];t.label=l[1];t.src="subs/"+f.id+"-"+l[0]+".vtt";
-    t.addEventListener("load",function(){var op=$("sl").querySelector('option[value="'+l[0]+'"]');if(op){op.disabled=false;op.textContent=l[1]}});
-    v.appendChild(t);try{t.track.mode="hidden"}catch(e){}});
+local SOURCES = { "CUE STICK", "CAMERA" }
+local OBJ_LEN, CUE_LEN = 14, 5
+local CORNER_R, SIDE_R = 0.85, 0.6
+
+--=========================================================
+-- GUI (ScreenGui خفيف: لا يمتص اللمس إلا الأزرار نفسها)
+--=========================================================
+local gui = Instance.new("ScreenGui")
+gui.Name = "C8AimLine"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.DisplayOrder = 999990
+do
+	local okp = false
+	if typeof(gethui) == "function" then
+		okp = pcall(function() gui.Parent = gethui() end)
+	end
+	if not okp then okp = pcall(function() gui.Parent = game:GetService("CoreGui") end) end
+	if not okp then gui.Parent = LP:WaitForChild("PlayerGui") end
+end
+
+local layer = Instance.new("Frame")
+layer.Size = UDim2.new(1, 0, 1, 0)
+layer.BackgroundTransparency = 1
+layer.BorderSizePixel = 0
+layer.Active = false
+layer.ZIndex = 1
+layer.Parent = gui
+
+local pool = { lines = {}, circles = {} }
+local drawn = { l = 0, c = 0 }
+
+local function getLine(i)
+	local f = pool.lines[i]
+	if not f then
+		f = Instance.new("Frame")
+		f.BorderSizePixel = 0
+		f.AnchorPoint = Vector2.new(0.5, 0.5)
+		f.ZIndex = 2
+		f.Visible = false
+		f.Parent = layer
+		pool.lines[i] = f
+	end
+	return f
+end
+
+local function getCircle(i)
+	local f = pool.circles[i]
+	if not f then
+		f = Instance.new("Frame")
+		f.BackgroundTransparency = 1
+		f.BorderSizePixel = 0
+		f.AnchorPoint = Vector2.new(0.5, 0.5)
+		f.ZIndex = 3
+		f.Visible = false
+		local c = Instance.new("UICorner")
+		c.CornerRadius = UDim.new(1, 0)
+		c.Parent = f
+		local s = Instance.new("UIStroke")
+		s.Thickness = 2
+		s.Parent = f
+		f.Parent = layer
+		pool.circles[i] = f
+	end
+	return f
+end
+
+local NEAR = 0.2
+
+local function drawLine(a, b, color, thick, transp)
+	local cf = Camera.CFrame
+	local za = -(cf:PointToObjectSpace(a)).Z
+	local zb = -(cf:PointToObjectSpace(b)).Z
+	if za < NEAR and zb < NEAR then return end
+	if za < NEAR then
+		a = a:Lerp(b, (NEAR - za) / (zb - za))
+	elseif zb < NEAR then
+		b = b:Lerp(a, (NEAR - zb) / (za - zb))
+	end
+	local pa = Camera:WorldToViewportPoint(a)
+	local pb = Camera:WorldToViewportPoint(b)
+	local dx, dy = pb.X - pa.X, pb.Y - pa.Y
+	local len = math.sqrt(dx * dx + dy * dy)
+	if len < 1 then return end
+	drawn.l = drawn.l + 1
+	local f = getLine(drawn.l)
+	f.BackgroundColor3 = color
+	f.BackgroundTransparency = transp or 0
+	f.Position = UDim2.fromOffset((pa.X + pb.X) / 2, (pa.Y + pb.Y) / 2)
+	f.Size = UDim2.fromOffset(len, thick)
+	f.Rotation = math.deg(atan2(dy, dx))
+	f.Visible = true
+end
+
+local function drawCircle(c, r, color)
+	local cf = Camera.CFrame
+	if -(cf:PointToObjectSpace(c)).Z < NEAR then return end
+	local p = Camera:WorldToViewportPoint(c)
+	local q = Camera:WorldToViewportPoint(c + cf.RightVector * r)
+	local rad = math.sqrt((q.X - p.X) ^ 2 + (q.Y - p.Y) ^ 2)
+	if rad < 2 then rad = 2 end
+	drawn.c = drawn.c + 1
+	local f = getCircle(drawn.c)
+	f.Position = UDim2.fromOffset(p.X, p.Y)
+	f.Size = UDim2.fromOffset(rad * 2, rad * 2)
+	local s = f:FindFirstChildOfClass("UIStroke")
+	if s then s.Color = color end
+	f.Visible = true
+end
+
+local function endFrame()
+	for i = drawn.l + 1, #pool.lines do
+		if pool.lines[i].Visible then pool.lines[i].Visible = false end
+	end
+	for i = drawn.c + 1, #pool.circles do
+		if pool.circles[i].Visible then pool.circles[i].Visible = false end
+	end
+end
+
+--=========================================================
+-- أدوات عامة + تنسيق نصوص للتقرير
+--=========================================================
+local function sum(v, depth)
+	depth = depth or 0
+	local t = typeof(v)
+	if t == "table" then
+		if depth >= 2 then return "{...}" end
+		local out, n = {}, 0
+		for k, x in pairs(v) do
+			n = n + 1
+			if n > 12 then out[#out + 1] = "..." break end
+			out[#out + 1] = tostring(k) .. "=" .. sum(x, depth + 1)
+		end
+		return "{" .. table.concat(out, ", ") .. "}"
+	elseif t == "Vector3" then
+		return string.format("V3(%.3f,%.3f,%.3f)", v.X, v.Y, v.Z)
+	elseif t == "Vector2" then
+		return string.format("V2(%.3f,%.3f)", v.X, v.Y)
+	elseif t == "CFrame" then
+		local p, l = v.Position, v.LookVector
+		return string.format("CF(pos %.2f,%.2f,%.2f look %.2f,%.2f,%.2f)", p.X, p.Y, p.Z, l.X, l.Y, l.Z)
+	elseif t == "Instance" then
+		return v:GetFullName()
+	elseif t == "number" then
+		return string.format("%.4f", v)
+	end
+	return tostring(v)
+end
+
+local function fmt2(v) return string.format("(%.2f, %.2f)", v.X, v.Y) end
+
+--=========================================================
+-- الهندسة: إطار الطاولة + المحاكاة (جدران / كرات / فتحات)
+--=========================================================
+local function frameOf(cloth)
+	local cf = cloth.CFrame
+	local ux = Vector3.new(cf.XVector.X, 0, cf.XVector.Z)
+	local uz = Vector3.new(cf.ZVector.X, 0, cf.ZVector.Z)
+	if ux.Magnitude < 1e-3 or uz.Magnitude < 1e-3 then return nil end
+	return cloth.Position, ux.Unit, uz.Unit
+end
+
+local function charPos()
+	local ch = LP.Character
+	local hrp = ch and ch:FindFirstChild("HumanoidRootPart")
+	return hrp and hrp.Position or nil
+end
+
+-- اتجاه العصا: المحور الأطول للموديل (مسقط على سطح الطاولة) ويتجه نحو الكرة البيضاء
+local function stickDir(stick, cuePos)
+	local ok, cf, size = pcall(stick.GetBoundingBox, stick)
+	if not ok or not cf then return nil end
+	local axes = {
+		{ cf.RightVector, size.X },
+		{ cf.UpVector, size.Y },
+		{ cf.LookVector, size.Z },
+	}
+	table.sort(axes, function(a, b) return a[2] > b[2] end)
+	local v = axes[1][1]
+	v = Vector3.new(v.X, 0, v.Z)
+	if v.Magnitude < 0.05 then return nil end
+	v = v.Unit
+	local toBall = Vector3.new(cuePos.X - cf.Position.X, 0, cuePos.Z - cf.Position.Z)
+	if toBall:Dot(v) < 0 then v = -v end
+	return v
+end
+
+local function pickContext()
+	local cvf = workspace:FindFirstChild("ClientVisuals")
+	local balls = cvf and cvf:FindFirstChild("Balls")
+	if not balls then return nil, "لا يوجد ClientVisuals.Balls" end
+
+	local stickModel = cvf:FindFirstChild("CueStick")
+	local stickCF
+	if CFG.Source == 1 and stickModel and stickModel:IsA("Model") then
+		local okp, cf = pcall(stickModel.GetPivot, stickModel)
+		if okp then stickCF = cf end
+	end
+	if CFG.Source == 1 and not stickCF then
+		return nil, "لا توجد عصا (CueStick) - جرّب Source: CAMERA"
+	end
+
+	local refPos = stickCF and stickCF.Position or charPos() or Camera.CFrame.Position
+	local best, bestD, bestFolder
+	for _, f in ipairs(balls:GetChildren()) do
+		local cue = f:FindFirstChild("CueBall")
+		if cue and cue:IsA("BasePart") then
+			local d = (cue.Position - refPos).Magnitude
+			if not bestD or d < bestD then best, bestD, bestFolder = cue, d, f end
+		end
+	end
+	if not best then return nil, "لا توجد كرة بيضاء" end
+	local limit = stickCF and 22 or 70
+	if bestD > limit then
+		return nil, stickCF and "العصا ليست عند طاولة" or "لا توجد طاولة قريبة"
+	end
+
+	local num = bestFolder.Name:match("Balls_(.+)")
+	local tbls = workspace:FindFirstChild("Tables")
+	local tbl = tbls and num and tbls:FindFirstChild("Table_" .. num)
+	local cloth = tbl and tbl:FindFirstChild("Cloth")
+	if not (cloth and cloth:IsA("BasePart")) then
+		return nil, "لا توجد Table_" .. tostring(num) .. "/Cloth"
+	end
+	return {
+		folder = bestFolder, cue = best, num = num, tbl = tbl, cloth = cloth,
+		stick = stickCF and stickModel or nil,
+	}
+end
+
+local function aimDirection(ctx)
+	if ctx.stick then
+		local d = stickDir(ctx.stick, ctx.cue.Position)
+		if d then return d, "stick" end
+	end
+	local cf = Camera.CFrame
+	local l = Vector3.new(cf.LookVector.X, 0, cf.LookVector.Z)
+	if l.Magnitude < 0.25 then
+		local u = Vector3.new(cf.UpVector.X, 0, cf.UpVector.Z)
+		if u.Magnitude < 0.05 then return nil end
+		return u.Unit, "camera-top"
+	end
+	return l.Unit, "camera"
+end
+
+local function predict(ctx, dir3)
+	local cloth = ctx.cloth
+	local origin, ux, uz = frameOf(cloth)
+	if not origin then return nil end
+	local r = CFG.BallR
+	local Hx = cloth.Size.X / 2 - CFG.Cushion - r
+	local Hz = cloth.Size.Z / 2 - CFG.Cushion - r
+	if Hx < 1 or Hz < 1 then return nil end
+	local y = ctx.cue.Position.Y
+
+	local function to2(p)
+		local d = p - origin
+		return Vector2.new(d:Dot(ux), d:Dot(uz))
+	end
+	local function to3(v)
+		local p = origin + ux * v.X + uz * v.Y
+		return Vector3.new(p.X, y, p.Z)
+	end
+
+	local p0 = to2(ctx.cue.Position)
+	local d2 = Vector2.new(dir3:Dot(ux), dir3:Dot(uz))
+	if d2.Magnitude < 1e-4 then return nil end
+	d2 = d2.Unit
+
+	-- الكرات الأخرى على نفس الطاولة
+	local obs = {}
+	for _, b in ipairs(ctx.folder:GetChildren()) do
+		if b ~= ctx.cue and b:IsA("BasePart") and b.Transparency < 0.95 then
+			local q = to2(b.Position)
+			if math.abs(q.X) <= cloth.Size.X / 2 + 0.5 and math.abs(q.Y) <= cloth.Size.Z / 2 + 0.5
+				and math.abs(b.Position.Y - y) < 0.6 then
+				obs[#obs + 1] = { pos = q, part = b }
+			end
+		end
+	end
+
+	-- الفتحات (تقدير): 4 زوايا + منتصفا الطولين
+	local pockets = {}
+	if CFG.Pockets then
+		for _, sx in ipairs({ -1, 1 }) do
+			for _, sz in ipairs({ -1, 1 }) do
+				pockets[#pockets + 1] = { Vector2.new(sx * Hx, sz * Hz), CORNER_R }
+			end
+			pockets[#pockets + 1] = { Vector2.new(0, sx * Hz), SIDE_R }
+		end
+	end
+	local function nearPocket(p)
+		for _, pk in ipairs(pockets) do
+			if (p - pk[1]).Magnitude < pk[2] then return true end
+		end
+		return false
+	end
+
+	local function trace(p, d, obstacles, maxBounces, maxLen)
+		local segs, hit = {}, nil
+		local remaining = maxLen
+		local pos, dir = p, d
+		for i = 0, maxBounces do
+			-- زمن الوصول للجدار
+			local tx, tz = math.huge, math.huge
+			if dir.X > 1e-7 then tx = (Hx - pos.X) / dir.X elseif dir.X < -1e-7 then tx = (-Hx - pos.X) / dir.X end
+			if dir.Y > 1e-7 then tz = (Hz - pos.Y) / dir.Y elseif dir.Y < -1e-7 then tz = (-Hz - pos.Y) / dir.Y end
+			if tx < 0 then tx = 0 end
+			if tz < 0 then tz = 0 end
+			local tw = math.min(tx, tz)
+
+			-- زمن ملامسة أول كرة
+			local tb, qb = math.huge, nil
+			for k = 1, #obstacles do
+				local q = obstacles[k]
+				local f = pos - q.pos
+				local bb = f:Dot(dir)
+				local c = f:Dot(f) - (2 * r) * (2 * r)
+				local disc = bb * bb - c
+				if disc >= 0 then
+					local t = -bb - math.sqrt(disc)
+					if t > 1e-4 and t < tb then tb, qb = t, q end
+				end
+			end
+
+			local kind, t
+			if qb and tb <= tw and tb <= remaining then
+				kind, t = "ball", tb
+			elseif tw <= remaining then
+				kind, t = "wall", tw
+			else
+				kind, t = "end", remaining
+			end
+
+			local b = pos + dir * t
+			segs[#segs + 1] = { a = pos, b = b, i = i }
+			remaining = remaining - t
+
+			if kind == "ball" then
+				hit = { ghost = b, ball = qb, dirIn = dir }
+				break
+			elseif kind == "end" then
+				break
+			else
+				if #pockets > 0 and nearPocket(b) then
+					hit = { pocket = b }
+					break
+				end
+				if tx < tz then
+					dir = Vector2.new(-dir.X, dir.Y)
+				elseif tz < tx then
+					dir = Vector2.new(dir.X, -dir.Y)
+				else
+					dir = -dir
+				end
+				pos = b
+			end
+		end
+		return segs, hit
+	end
+
+	local segs, hit = trace(p0, d2, obs, CFG.Bounces, CFG.MaxLen)
+	local pred = { segs = segs, hit = hit, to2 = to2, to3 = to3, p0 = p0, d2 = d2 }
+
+	if hit and hit.ball and CFG.ObjPath then
+		local q = hit.ball.pos
+		local n = q - hit.ghost
+		if n.Magnitude > 1e-4 then
+			n = n.Unit
+			local others = {}
+			for _, o in ipairs(obs) do
+				if o ~= hit.ball then others[#others + 1] = o end
+			end
+			hit.objSegs, hit.objHit = trace(q, n, others, 1, OBJ_LEN)
+			local din = hit.dirIn
+			local tang = din - n * din:Dot(n)
+			if tang.Magnitude > 0.08 then
+				hit.cueSegs = trace(hit.ghost, tang.Unit, others, 1, CUE_LEN)
+			end
+		end
+	end
+	return pred
+end
+
+--=========================================================
+-- الرسم
+--=========================================================
+local COL_MAIN = {
+	Color3.fromRGB(255, 255, 255), Color3.fromRGB(80, 230, 255), Color3.fromRGB(255, 235, 90),
+	Color3.fromRGB(255, 150, 60), Color3.fromRGB(255, 90, 200), Color3.fromRGB(120, 255, 120),
+	Color3.fromRGB(200, 200, 255),
 }
-function loadPosters(){
-  var T=F.filter(function(f){return f.w}).map(function(f){return f.w});
-  fetch("https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=400&titles="+encodeURIComponent(T.join("|"))).then(function(r){return r.json()}).then(function(d){
-    var q=d.query||{},map={},src={};
-    (q.normalized||[]).forEach(function(x){map[x.from]=x.to});(q.redirects||[]).forEach(function(x){map[x.from]=x.to});
-    Object.keys(q.pages||{}).forEach(function(k){var p=q.pages[k];if(p.thumbnail)src[p.title]=p.thumbnail.source});
-    F.forEach(function(f){if(!f.w)return;var t=map[f.w]||f.w;t=map[t]||t;if(src[t])f.img=src[t]});render()
-  }).catch(function(){});
+local COL_OBJ = Color3.fromRGB(255, 160, 40)
+local COL_CUE = Color3.fromRGB(110, 190, 255)
+local COL_POCKET = Color3.fromRGB(60, 255, 120)
+
+local function render(pred)
+	local to3 = pred.to3
+	for _, s in ipairs(pred.segs) do
+		local col = COL_MAIN[math.min(s.i + 1, #COL_MAIN)]
+		drawLine(to3(s.a), to3(s.b), col, CFG.Thick, 0.05)
+	end
+	local h = pred.hit
+	if not h then return end
+	if h.pocket then
+		drawCircle(to3(h.pocket), CFG.BallR * 1.8, COL_POCKET)
+	end
+	if h.ball then
+		if CFG.Ghost then drawCircle(to3(h.ghost), CFG.BallR, Color3.new(1, 1, 1)) end
+		if h.objSegs then
+			for _, s in ipairs(h.objSegs) do
+				drawLine(to3(s.a), to3(s.b), COL_OBJ, CFG.Thick, 0.1)
+			end
+			if h.objHit and h.objHit.pocket then
+				drawCircle(to3(h.objHit.pocket), CFG.BallR * 1.8, COL_POCKET)
+			end
+		end
+		if h.cueSegs then
+			for _, s in ipairs(h.cueSegs) do
+				drawLine(to3(s.a), to3(s.b), COL_CUE, math.max(2, CFG.Thick - 1), 0.15)
+			end
+		end
+	end
+end
+
+--=========================================================
+-- DIAG: تسجيل 25 ثانية (عصا + اتجاه + مسار الكرة الحقيقي + ريموتس)
+--=========================================================
+local DIAG = {
+	on = false, t0 = 0, busy = false, shots = 0, moving = false, stillT = 0,
+	remote = {}, hook = {}, trackTxt = {}, snap = nil, lastPredText = nil,
+	lastCtx = nil, lastCtxT = 0, stickText = nil, lastP = nil, hooked = false,
 }
-function link(f){return f.pt?"https://video.blender.org/w/"+f.pt:"https://archive.org/search?query="+encodeURIComponent(f.q)}
-function card(f){return '<button class="card" data-id="'+f.id+'"><div class="poster" style="--h1:'+f.c[0]+';--h2:'+f.c[1]+'">'+art(f)+'<span class="tx">'+f.t+'<small>'+f.en+'</small></span></div><div class="t">'+f.t+'</div><div class="y">'+f.y+' – '+f.type+rt(f)+'</div></button>'}
-function hero(){var f=F[1];$("hero").innerHTML='<div class="hero" data-en="'+f.en+'" style="--h1:'+f.c[0]+';--h2:'+f.c[1]+'">'+art(f,"hart")+'<div class="meta">'+f.y+' – '+f.g.join("، ")+rt(f)+'</div><h1>'+f.t+'</h1><p>'+f.d+'</p><div><button class="btn" data-play="'+f.id+'">تەماشە بکە</button><button class="btn ghost" data-id="'+f.id+'">وردەکاری</button></div></div>'}
-function chips(){$("chips").innerHTML=cats.map(function(c){return '<button class="chip" aria-pressed="'+(c===cur)+'" data-c="'+c+'">'+c+'</button>'}).join("")}
-function render(){
-  var list=F.filter(function(f){return (cur==="هەمی"||f.g.indexOf(cur)>-1||(cur===NEW&&f.y>=2010)||(cur===LONG&&f.m>=60))&&(!term||(f.t+f.en).toLowerCase().indexOf(term)>-1)});
-  var h="";
-  if(cur==="هەمی"&&!term){
-    var rows=[];F.forEach(function(f){if(rows.indexOf(f.row)<0)rows.push(f.row)});
-    var rk=function(x){return x===LONG?0:x===NEW?1:2};rows.sort(function(a,b){return rk(a)-rk(b)});rows.forEach(function(r){h+='<section><h2>'+r+'</h2><div class="row">'+F.filter(function(f){return f.row===r}).map(card).join("")+'</div></section>'});
-  }else{
-    h='<section><h2>ئەنجام ('+list.length+')</h2>'+(list.length?'<div class="grid">'+list.map(card).join("")+'</div>':'<div class="empty">چ فیلم نەهاتنە دیتن. ناڤەکێ دی تاقی بکە یان «هەمی» هلبژێرە.</div>')+'</section>';
-  }
-  $("main").innerHTML=h;
-}
-function find(id){return F.filter(function(x){return x.id==id})[0]}
-function details(id){
-  var f=find(id);if(!f)return;
-  $("dlg").innerHTML='<div class="poster" style="--h1:'+f.c[0]+';--h2:'+f.c[1]+'">'+art(f)+'<span class="tx">'+f.t+'<small>'+f.en+'</small></span></div><div class="body"><h3>'+f.t+'</h3><div style="color:var(--muted)">'+f.y+rt(f)+' – دەرهێنەر: '+f.by+'</div><div class="tags">'+f.g.map(function(g){return '<span>'+g+'</span>'}).join("")+'</div><p>'+f.d+'</p><button class="btn" data-play="'+f.id+'">تەماشە بکە</button> <button class="btn alt" data-close="modal">دابخە</button></div>';
-  $("modal").classList.add("open");
-}
-function stop(){var v=$("v");if(hls){hls.destroy();hls=null}v.pause();v.removeAttribute("src");v.querySelectorAll("track").forEach(function(t){t.remove()});v.load();$("ql").innerHTML='<option value="-1">خۆکار</option>'}
-function load(src){
-  stop();var v=$("v");$("msg").textContent="";
-  if(/\.m3u8(\?|$)/i.test(src)&&window.Hls&&Hls.isSupported()){
-    hls=new Hls();hls.loadSource(src);hls.attachMedia(v);
-    hls.on(Hls.Events.MANIFEST_PARSED,function(_,d){var o='<option value="-1">خۆکار</option>';d.levels.forEach(function(l,i){o+='<option value="'+i+'">'+(l.height?l.height+"p":"#"+(i+1))+'</option>'});$("ql").innerHTML=o});
-    hls.on(Hls.Events.ERROR,function(_,e){if(e.fatal)$("msg").textContent="ڤیدیۆ نەهاتە بارکرن. لینکی پشتراست بکە."});
-  }else{v.src=src}
-  v.play().catch(function(){});
-}
-function startSrc(f){
-  cs=f.srcs;var d=cs.filter(function(x){return x[0]==="720p"})[0];
-  if(!d){var ok=cs.filter(function(x){return x[2]&&x[2]<=7e8});d=ok.length?ok[ok.length-1]:cs[0]}
-  $("url").value=d[1];load(d[1]);addSubs(f);
-  $("ql").innerHTML=cs.map(function(x,i){return '<option value="'+i+'"'+(x===d?" selected":"")+">"+x[0]+"</option>"}).join("");
-}
-function play(id){
-  var f=find(id);if(!f)return;cf=f;cs=null;
-  $("modal").classList.remove("open");
-  $("ptitle").textContent=f.t+" ("+f.y+")"+(f.m?" – "+f.m+" خولەک":"");
-  $("arch").href=link(f);$("arch").style.display="none";$("url").value="";
-  stop();addSubs(f);
-  $("sh").textContent="subs/"+f.id+"-ar.vtt  subs/"+f.id+"-en.vtt  subs/"+f.id+"-ku.vtt";
-  $("pm").classList.add("open");
-  if(f.srcs){startSrc(f);$("msg").textContent=f.pt?"© Blender Foundation – مۆڵەتا Creative Commons (ناڤێ چێکەری بنڤیسە ئەگەر بەلاڤ بکەی).":"ڤیدیۆ ژ Internet Archive دهێتە بارکرن.";return}
-  if(f.ia){
-    $("msg").textContent="دگەڕین ل Internet Archive بۆ فیلمی…";
-    resolveIA(f).then(function(ok){if(cf!==f)return;
-      if(ok){startSrc(f);$("msg").textContent="ڤیدیۆ ژ Internet Archive دهێتە بارکرن (موڵکێ گشتی یان ئازاد). فیلمێن درێژ دشێن چەند چرکەیان بخوازن هەتا دەست پێ بکەن."}
-      else{$("arch").style.display="";$("msg").textContent="ئەڤ فیلمە ب خۆکار نەهاتە دیتن. لینکەکێ خۆ دانە، یان فایلەکێ ژ ئامیرێ خۆ هلبژێرە، یان ژ لاپەڕا سەرچاوێ ببینە."}});
-    return}
-  $("msg").textContent="ڤیدیۆیەکا یاسایی دانە: لینکەکێ MP4 یان HLS بنڤێسە، یان فایلەکێ ژ ئامیرێ خۆ هلبژێرە."
-}
-function closeP(){stop();$("pm").classList.remove("open")}
-function toVtt(t){return /^WEBVTT/.test(t)?t:"WEBVTT\n\n"+t.replace(/\r/g,"").replace(/(\d\d:\d\d:\d\d),(\d{3})/g,"$1.$2")}
-document.addEventListener("click",function(e){
-  var c=e.target.closest("[data-c]");if(c){cur=c.getAttribute("data-c");chips();render();return}
-  var p=e.target.closest("[data-play]");if(p){play(p.getAttribute("data-play"));return}
-  var d=e.target.closest("[data-id]");if(d){details(d.getAttribute("data-id"));return}
-  var x=e.target.closest("[data-close]");if(x){$(x.getAttribute("data-close")).classList.remove("open");return}
-  if(e.target.id==="modal")$("modal").classList.remove("open");
-  if(e.target.id==="pm"||e.target.id==="pc")closeP();
-});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("modal").classList.remove("open");closeP()}});
-$("q").addEventListener("input",function(e){term=e.target.value.trim().toLowerCase();render()});
-$("goUrl").addEventListener("click",function(){var u=$("url").value.trim();if(u)load(u)});
-$("vf").addEventListener("change",function(e){var f=e.target.files[0];if(f)load(URL.createObjectURL(f))});
-$("ql").addEventListener("change",function(e){
-  if(hls){hls.currentLevel=parseInt(e.target.value,10);return}
-  if(!cs)return;var v=$("v"),t=v.currentTime,i=e.target.selectedIndex,o=e.target.innerHTML;
-  load(cs[i][1]);e.target.innerHTML=o;e.target.selectedIndex=i;
-  v.addEventListener("loadedmetadata",function(){v.currentTime=t},{once:true});
-});
-$("sl").addEventListener("change",function(e){var v=$("v");for(var i=0;i<v.textTracks.length;i++){var t=v.textTracks[i];t.mode=(t.language===e.target.value)?"showing":"hidden"}});
-$("sf").addEventListener("change",function(e){
-  var f=e.target.files[0];if(!f)return;
-  f.text().then(function(t){
-    var v=$("v");v.querySelectorAll("track[data-custom]").forEach(function(x){x.remove()});
-    if(subUrl)URL.revokeObjectURL(subUrl);
-    subUrl=URL.createObjectURL(new Blob([toVtt(t)],{type:"text/vtt"}));
-    for(var i=0;i<v.textTracks.length;i++)v.textTracks[i].mode="hidden";
-    var tr=document.createElement("track");tr.kind="subtitles";tr.label="ژێرنڤیس";tr.srclang="xx";tr.setAttribute("data-custom","1");tr.src=subUrl;v.appendChild(tr);
-    tr.track.mode="showing";$("sl").value="";
-  });
-});
-$("v").addEventListener("error",function(){if($("v").getAttribute("src"))$("msg").textContent="ڤیدیۆ نەهاتە بارکرن. لینکی پشتراست بکە یان فایلەکێ ژ ئامیرێ خۆ هلبژێرە."});
-hero();chips();render();loadPosters();
-</script>
-</body>
-</html>
+local diagBtn -- يُنشأ مع الواجهة
+
+local function logRemote(store, name, a)
+	local lst = store[name]
+	if not lst then lst = { n = 0, first = {}, last = {} } store[name] = lst end
+	lst.n = lst.n + 1
+	local parts = {}
+	for i = 1, math.min(a.n, 8) do parts[#parts + 1] = sum(a[i]) end
+	local line = string.format("%.2fs (%s)", os.clock() - DIAG.t0, table.concat(parts, " ; "))
+	if #lst.first < 5 then lst.first[#lst.first + 1] = line end
+	lst.last[#lst.last + 1] = line
+	if #lst.last > 3 then table.remove(lst.last, 1) end
+end
+
+do
+	local NET = RS:FindFirstChild("Net")
+	local names = { "AimBroadcast", "ShotResult", "ShotRejected", "TableState", "ShotFired",
+		"MatchAction", "MatchFeedback" }
+	for _, name in ipairs(names) do
+		local r = NET and NET:FindFirstChild(name)
+		if r and (r:IsA("RemoteEvent") or r:IsA("UnreliableRemoteEvent")) then
+			track(r.OnClientEvent:Connect(function(...)
+				if not DIAG.on then return end
+				pcall(logRemote, DIAG.remote, name, table.pack(...))
+			end))
+		end
+	end
+end
+
+local function installHook()
+	if DIAG.hooked then return end
+	if typeof(hookmetamethod) ~= "function" or typeof(getnamecallmethod) ~= "function"
+		or typeof(checkcaller) ~= "function" then
+		return
+	end
+	local TRACK = { AimUpdate = true, ShotFired = true, MatchAction = true, RequestRerack = true }
+	local old
+	local ok = pcall(function()
+		old = hookmetamethod(game, "__namecall", function(self, ...)
+			if DIAG.on and not DIAG.busy then
+				local m = getnamecallmethod()
+				if m == "FireServer" then
+					DIAG.busy = true
+					local __a = table.pack(...)   -- يجب التقاط ... هنا (داخل الدالة التي تملكه)
+					pcall(function()
+						if checkcaller() then return end
+						local nm = self.Name
+						if TRACK[nm] then logRemote(DIAG.hook, nm, __a) end
+					end)
+					DIAG.busy = false
+				end
+			end
+			return old(self, ...)
+		end)
+	end)
+	DIAG.hooked = ok
+end
+
+local function describePred(pred, how)
+	local parts = { "src=" .. tostring(how), "p0=" .. fmt2(pred.p0), "dir=" .. fmt2(pred.d2) }
+	for i, s in ipairs(pred.segs) do
+		parts[#parts + 1] = string.format("seg%d %s->%s", i - 1, fmt2(s.a), fmt2(s.b))
+	end
+	local h = pred.hit
+	if h then
+		if h.ball then
+			parts[#parts + 1] = "hit " .. h.ball.part.Name .. " ghost=" .. fmt2(h.ghost)
+		elseif h.pocket then
+			parts[#parts + 1] = "pocket@" .. fmt2(h.pocket)
+		end
+	end
+	return table.concat(parts, " | ")
+end
+
+local function describeStick(stick, cuePos)
+	local L = {}
+	local okb, cf, size = pcall(stick.GetBoundingBox, stick)
+	L[#L + 1] = "stick: " .. stick:GetFullName() .. " (" .. stick.ClassName .. ")"
+	if okb then
+		L[#L + 1] = "  bbox " .. sum(cf) .. " size " .. sum(size)
+		L[#L + 1] = "  bbox center minus cue ball: " .. sum(cf.Position - cuePos)
+	end
+	local d = stickDir(stick, cuePos)
+	L[#L + 1] = "  computed dir: " .. (d and sum(d) or "nil")
+	local n = 0
+	for _, p in ipairs(stick:GetDescendants()) do
+		if p:IsA("BasePart") then
+			n = n + 1
+			if n > 40 then L[#L + 1] = "  ..." break end
+			L[#L + 1] = string.format("  %s (%s) size=%s off=%s look=%s tr=%.2f", p.Name, p.ClassName,
+				sum(p.Size), sum(p.Position - cuePos), sum(p.CFrame.LookVector), p.Transparency)
+		end
+	end
+	return table.concat(L, "\n")
+end
+
+local function diagTick(ctx, pred, how, dt)
+	DIAG.lastCtx, DIAG.lastCtxT = ctx, os.clock()
+	if ctx.stick and not DIAG.stickText then
+		local ok, txt = pcall(describeStick, ctx.stick, ctx.cue.Position)
+		DIAG.stickText = ok and txt or ("describeStick error: " .. tostring(txt))
+	end
+	if pred then DIAG.lastPredText = describePred(pred, how) end
+end
+
+local function diagTrack(ctx, dt)
+	local origin, ux, uz = frameOf(ctx.cloth)
+	if not origin then return end
+	local d = ctx.cue.Position - origin
+	local p = Vector2.new(d:Dot(ux), d:Dot(uz))
+	local last = DIAG.lastP
+	if last then
+		if (p - last).Magnitude > 0.01 then
+			if not DIAG.moving then
+				DIAG.moving = true
+				DIAG.shots = DIAG.shots + 1
+				DIAG.trackTxt[#DIAG.trackTxt + 1] = string.format("--- shot %d starts | aim before shot: %s",
+					DIAG.shots, tostring(DIAG.lastPredText))
+			end
+			DIAG.stillT = 0
+			if #DIAG.trackTxt < 1500 then
+				DIAG.trackTxt[#DIAG.trackTxt + 1] = string.format("%.2f %.3f %.3f", os.clock() - DIAG.t0, p.X, p.Y)
+			end
+		else
+			DIAG.stillT = DIAG.stillT + dt
+			if DIAG.moving and DIAG.stillT > 0.6 then DIAG.moving = false end
+		end
+	end
+	DIAG.lastP = p
+end
+
+local function finishDiag()
+	DIAG.on = false
+	local L = {}
+	local function add(s) L[#L + 1] = s end
+	add("=== C8 AIMLINE DIAG v1 ===")
+	local exec = "?"
+	if typeof(identifyexecutor) == "function" then
+		local ok, n = pcall(identifyexecutor)
+		if ok then exec = tostring(n) end
+	end
+	add(string.format("PlaceId=%s | exec=%s | shots recorded=%d", tostring(game.PlaceId), exec, DIAG.shots))
+	add(string.format("CFG: bounces=%d source=%s cushion=%.2f ballR=%.2f maxLen=%d pockets=%s ghost=%s obj=%s",
+		CFG.Bounces, SOURCES[CFG.Source], CFG.Cushion, CFG.BallR, CFG.MaxLen, tostring(CFG.Pockets),
+		tostring(CFG.Ghost), tostring(CFG.ObjPath)))
+
+	local ctx = DIAG.lastCtx
+	if ctx and ctx.cloth and ctx.cloth.Parent then
+		local origin, ux, uz = frameOf(ctx.cloth)
+		add(string.format("table %s | cloth pos=%s size=%s", tostring(ctx.num), sum(ctx.cloth.Position), sum(ctx.cloth.Size)))
+		if origin then
+			add(string.format("axes: ux=(%.3f, %.3f) uz=(%.3f, %.3f)", ux.X, ux.Z, uz.X, uz.Z))
+			local bl = {}
+			for _, b in ipairs(ctx.folder:GetChildren()) do
+				if b:IsA("BasePart") then
+					local d = b.Position - origin
+					bl[#bl + 1] = string.format("%s(%.2f,%.2f)", b.Name, d:Dot(ux), d:Dot(uz))
+				end
+			end
+			add("balls (table-local x,z): " .. table.concat(bl, " "))
+		end
+		local tc, n = {}, 0
+		for _, c in ipairs(ctx.tbl:GetDescendants()) do
+			n = n + 1
+			if n > 40 then tc[#tc + 1] = "..." break end
+			if c:IsA("BasePart") then
+				tc[#tc + 1] = string.format("%s(%s) %s", c.Name, c.ClassName, sum(c.Size))
+			else
+				tc[#tc + 1] = c.Name .. "(" .. c.ClassName .. ")"
+			end
+		end
+		add("table parts: " .. table.concat(tc, " ; "))
+	else
+		add("no table context was captured (put the cue stick near your table while recording)")
+	end
+	add("")
+	add(DIAG.stickText or "no cue stick captured")
+	add("")
+	add("--- remotes (server -> client) ---")
+	for name, l in pairs(DIAG.remote) do
+		add(string.format("[%s] n=%d", name, l.n))
+		for _, s in ipairs(l.first) do add("  first: " .. s) end
+		for _, s in ipairs(l.last) do add("  last : " .. s) end
+	end
+	add("--- FireServer (client -> server) ---")
+	if not DIAG.hooked then add("(hook not available)") end
+	for name, l in pairs(DIAG.hook) do
+		add(string.format("[%s] n=%d", name, l.n))
+		for _, s in ipairs(l.first) do add("  first: " .. s) end
+		for _, s in ipairs(l.last) do add("  last : " .. s) end
+	end
+	add("")
+	add("--- cue ball real path (t x z, table-local) ---")
+	local tt = DIAG.trackTxt
+	local step = math.max(1, math.ceil(#tt / 320))
+	for i = 1, #tt do
+		local s = tt[i]
+		if s:sub(1, 3) == "---" or (i % step == 0) then add(s) end
+	end
+	add("=== END ===")
+
+	local text = table.concat(L, "\n")
+	for i = 1, #text, 3000 do print(text:sub(i, i + 2999)) end
+	local clip = setclipboard or toclipboard
+	local copied = false
+	if clip then copied = (pcall(clip, text)) end
+	if typeof(writefile) == "function" then pcall(writefile, "crazy8_aimline_diag.txt", text) end
+	if diagBtn then
+		diagBtn.Text = copied and "  DIAG: تم النسخ ✔ (الصقه لي)" or "  DIAG: انتهى (انظر الـ Console)"
+	end
+end
+
+local function startDiag()
+	if DIAG.on then
+		finishDiag()
+		return
+	end
+	DIAG.on = true
+	DIAG.t0 = os.clock()
+	DIAG.remote, DIAG.hook, DIAG.trackTxt = {}, {}, {}
+	DIAG.shots, DIAG.moving, DIAG.stillT, DIAG.lastP = 0, false, 0, nil
+	DIAG.stickText, DIAG.snap = nil, nil
+	installHook()
+	task.spawn(function()
+		local total = 25
+		while Running and DIAG.on and (os.clock() - DIAG.t0) < total do
+			if diagBtn then
+				diagBtn.Text = string.format("  REC %ds: صوّب وارمِ نحو الجدار (اضغط للإنهاء)",
+					math.ceil(total - (os.clock() - DIAG.t0)))
+			end
+			task.wait(0.4)
+		end
+		if Running and DIAG.on then finishDiag() end
+	end)
+end
+
+--=========================================================
+-- القائمة الصغيرة
+--=========================================================
+local ROW_BG = Color3.fromRGB(34, 34, 40)
+local ACCENT = Color3.fromRGB(0, 180, 160)
+
+local function corner(o, r)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, r)
+	c.Parent = o
+end
+
+local function makeDraggable(handle, target, onTap)
+	local startPos, startUdim, moved, active
+	handle.InputBegan:Connect(function(i)
+		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+			active, startPos, startUdim, moved = i, i.Position, target.Position, false
+		end
+	end)
+	track(UIS.InputChanged:Connect(function(i)
+		if not active then return end
+		local isSame = (i == active)
+			or (active.UserInputType == Enum.UserInputType.MouseButton1
+				and i.UserInputType == Enum.UserInputType.MouseMovement)
+		if isSame then
+			local d = i.Position - startPos
+			if d.Magnitude > 8 then moved = true end
+			if moved then
+				target.Position = UDim2.fromOffset(startUdim.X.Offset + d.X, startUdim.Y.Offset + d.Y)
+			end
+		end
+	end))
+	track(UIS.InputEnded:Connect(function(i)
+		if active and i == active then
+			if not moved and onTap then onTap() end
+			active = nil
+		end
+	end))
+end
+
+local toggleBtn = Instance.new("TextButton")
+toggleBtn.Size = UDim2.fromOffset(40, 40)
+toggleBtn.Position = UDim2.fromOffset(12, 130)
+toggleBtn.BackgroundColor3 = Color3.fromRGB(20, 20, 24)
+toggleBtn.BackgroundTransparency = 0.15
+toggleBtn.Text = "🎱"
+toggleBtn.TextSize = 20
+toggleBtn.AutoButtonColor = false
+toggleBtn.ZIndex = 20
+toggleBtn.Parent = gui
+corner(toggleBtn, 10)
+do
+	local s = Instance.new("UIStroke")
+	s.Color = ACCENT
+	s.Thickness = 1.5
+	s.Parent = toggleBtn
+end
+
+local panel = Instance.new("Frame")
+panel.Size = UDim2.new(0, 250, 0, 0)
+panel.AutomaticSize = Enum.AutomaticSize.Y
+panel.BackgroundColor3 = Color3.fromRGB(20, 20, 24)
+panel.BackgroundTransparency = 0.05
+panel.BorderSizePixel = 0
+panel.Visible = false
+panel.Active = true
+panel.ZIndex = 20
+panel.Parent = gui
+corner(panel, 10)
+do
+	local s = Instance.new("UIStroke")
+	s.Color = ACCENT
+	s.Thickness = 1.5
+	s.Parent = panel
+	local lay = Instance.new("UIListLayout")
+	lay.Padding = UDim.new(0, 4)
+	lay.SortOrder = Enum.SortOrder.LayoutOrder
+	lay.Parent = panel
+	local pad = Instance.new("UIPadding")
+	pad.PaddingTop, pad.PaddingBottom = UDim.new(0, 6), UDim.new(0, 6)
+	pad.PaddingLeft, pad.PaddingRight = UDim.new(0, 6), UDim.new(0, 6)
+	pad.Parent = panel
+end
+
+local statusLbl = Instance.new("TextLabel")
+statusLbl.Size = UDim2.new(1, 0, 0, 30)
+statusLbl.BackgroundTransparency = 1
+statusLbl.TextColor3 = Color3.fromRGB(150, 220, 255)
+statusLbl.Font = Enum.Font.Code
+statusLbl.TextSize = 11
+statusLbl.TextWrapped = true
+statusLbl.TextXAlignment = Enum.TextXAlignment.Left
+statusLbl.TextYAlignment = Enum.TextYAlignment.Top
+statusLbl.Text = "..."
+statusLbl.ZIndex = 21
+statusLbl.Parent = panel
+
+local refreshers = {}
+local function addRow(getText, onClick, noRefresh)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(1, 0, 0, 28)
+	b.BackgroundColor3 = ROW_BG
+	b.TextColor3 = Color3.fromRGB(235, 235, 240)
+	b.Font = Enum.Font.GothamBold
+	b.TextSize = 12
+	b.TextXAlignment = Enum.TextXAlignment.Left
+	b.ZIndex = 21
+	b.Parent = panel
+	corner(b, 6)
+	local function refresh() b.Text = "  " .. getText() end
+	b.MouseButton1Click:Connect(function()
+		onClick()
+		if not noRefresh then refresh() end
+	end)
+	refresh()
+	if not noRefresh then refreshers[#refreshers + 1] = refresh end
+	return b
+end
+
+local function onoff(v) return v and "ON" or "OFF" end
+
+addRow(function() return "الخط: " .. onoff(CFG.Enabled) end, function() CFG.Enabled = not CFG.Enabled end)
+addRow(function() return "الارتدادات: " .. CFG.Bounces end, function() CFG.Bounces = CFG.Bounces % 6 + 1 end)
+addRow(function() return "مصدر الاتجاه: " .. SOURCES[CFG.Source] end, function() CFG.Source = CFG.Source % #SOURCES + 1 end)
+addRow(function() return "كرة شبحية (Ghost): " .. onoff(CFG.Ghost) end, function() CFG.Ghost = not CFG.Ghost end)
+addRow(function() return "مسار الكرة المصدومة: " .. onoff(CFG.ObjPath) end, function() CFG.ObjPath = not CFG.ObjPath end)
+addRow(function() return "الفتحات: " .. onoff(CFG.Pockets) end, function() CFG.Pockets = not CFG.Pockets end)
+
+-- هامش الجدار (Cushion) مع - / +
+do
+	local holder = Instance.new("Frame")
+	holder.Size = UDim2.new(1, 0, 0, 28)
+	holder.BackgroundColor3 = ROW_BG
+	holder.ZIndex = 21
+	holder.Parent = panel
+	corner(holder, 6)
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.new(1, -80, 1, 0)
+	lbl.Position = UDim2.new(0, 8, 0, 0)
+	lbl.BackgroundTransparency = 1
+	lbl.TextColor3 = Color3.fromRGB(235, 235, 240)
+	lbl.Font = Enum.Font.GothamBold
+	lbl.TextSize = 12
+	lbl.TextXAlignment = Enum.TextXAlignment.Left
+	lbl.ZIndex = 22
+	lbl.Parent = holder
+
+	local function refresh() lbl.Text = string.format("هامش الجدار: %.2f", CFG.Cushion) end
+	refresh()
+	refreshers[#refreshers + 1] = refresh
+
+	local function mk(text, x, delta)
+		local b = Instance.new("TextButton")
+		b.Size = UDim2.new(0, 32, 0, 22)
+		b.Position = UDim2.new(1, x, 0.5, -11)
+		b.BackgroundColor3 = Color3.fromRGB(60, 60, 70)
+		b.TextColor3 = Color3.new(1, 1, 1)
+		b.Font = Enum.Font.GothamBold
+		b.TextSize = 14
+		b.Text = text
+		b.ZIndex = 22
+		b.Parent = holder
+		corner(b, 5)
+		b.MouseButton1Click:Connect(function()
+			CFG.Cushion = math.clamp(math.floor((CFG.Cushion + delta) * 100 + 0.5) / 100, 0, 1)
+			refresh()
+		end)
+	end
+	mk("-", -72, -0.02)
+	mk("+", -36, 0.02)
+end
+
+diagBtn = addRow(function() return "DIAG: سجّل 25 ثانية وانسخ التقرير" end, function() startDiag() end, true)
+diagBtn.BackgroundColor3 = Color3.fromRGB(70, 60, 110)
+
+local closeBtn = addRow(function() return "إغلاق السكربت ✖" end, function()
+	if env.C8Line_Kill then env.C8Line_Kill() end
+end)
+closeBtn.BackgroundColor3 = Color3.fromRGB(120, 45, 45)
+
+local function openPanel(open)
+	panel.Visible = open
+	if open then
+		local vp = gui.AbsoluteSize
+		local bp = toggleBtn.AbsolutePosition
+		local px = bp.X + 46
+		if px + 256 > vp.X then px = bp.X - 256 end
+		local py = math.clamp(bp.Y, 4, math.max(4, vp.Y - 330))
+		panel.Position = UDim2.fromOffset(math.max(4, px), py)
+		for _, fn in ipairs(refreshers) do fn() end
+	end
+end
+makeDraggable(toggleBtn, toggleBtn, function() openPanel(not panel.Visible) end)
+
+--=========================================================
+-- الحلقة الرئيسية (آخر الفريم، بعد الكاميرا)
+--=========================================================
+local statusT, errShown = 0, false
+
+local function setStatus(txt, dt)
+	statusT = statusT + dt
+	if statusT >= 0.25 then
+		statusT = 0
+		statusLbl.Text = txt
+	end
+end
+
+local function step(dt)
+	if not CFG.Enabled then
+		setStatus("الخط مُطفأ", dt)
+		return
+	end
+	local ctx, why = pickContext()
+	if not ctx then
+		setStatus(tostring(why), dt)
+		-- أثناء تسجيل DIAG: نكمل تتبع الكرة حتى لو اختفت العصا بعد الرمية
+		if DIAG.on and DIAG.lastCtx and DIAG.lastCtx.cue and DIAG.lastCtx.cue.Parent
+			and (os.clock() - DIAG.lastCtxT) < 15 then
+			diagTrack(DIAG.lastCtx, dt)
+		end
+		return
+	end
+	local dir3, how = aimDirection(ctx)
+	if not dir3 then
+		setStatus("لا يمكن تحديد الاتجاه", dt)
+		return
+	end
+	local pred = predict(ctx, dir3)
+	if not pred then
+		setStatus("فشل حساب الطاولة", dt)
+		return
+	end
+	render(pred)
+	setStatus(string.format("طاولة %s | %s | ارتداد %d | مقاطع %d", tostring(ctx.num), how, CFG.Bounces, #pred.segs), dt)
+	if DIAG.on then
+		diagTrack(ctx, dt)
+		diagTick(ctx, pred, how, dt)
+	end
+end
+
+RunService:BindToRenderStep(BIND, Enum.RenderPriority.Last.Value, function(dt)
+	if not Running then return end
+	Camera = workspace.CurrentCamera
+	if not Camera then return end
+	drawn.l, drawn.c = 0, 0
+	local ok, err = pcall(step, dt)
+	if not ok and not errShown then
+		errShown = true
+		warn("[C8AimLine] خطأ: " .. tostring(err))
+		statusLbl.Text = "خطأ: " .. tostring(err):sub(1, 90)
+	end
+	endFrame()
+end)
+
+--=========================================================
+-- إغلاق نظيف
+--=========================================================
+env.C8Line_Kill = function()
+	if not Running then return end
+	Running = false
+	DIAG.on = false
+	pcall(function() RunService:UnbindFromRenderStep(BIND) end)
+	for _, c in ipairs(conns) do pcall(function() c:Disconnect() end) end
+	conns = {}
+	pcall(function() gui:Destroy() end)
+	env.C8Line_Kill = nil
+	print("🎱 C8 AimLine closed")
+end
+
+print("🎱 Crazy8 AimLine V1 جاهز — اضغط زر 🎱 لفتح القائمة")
